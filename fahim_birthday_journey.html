@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171329">
+<title>Fahim's Birthday Surprise</title>
+<style>
+:root{--bg:#171329;--pink:#ff8fc7;--lilac:#b9a5ff;--cream:#fff3e8;--muted:#c9bfdc}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+body{background:radial-gradient(circle at 15% 10%,#49305f 0,transparent 32%),radial-gradient(circle at 90% 85%,#342d62 0,transparent 30%),#171329}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:26px 18px;position:relative;isolation:isolate;overflow:hidden}
+.screen.active{display:flex;animation:enter .65s ease both}@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.wrap{width:min(760px,100%);text-align:center;position:relative;z-index:2}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--pink);font-size:.72rem;font-weight:800}
+h1{font-size:clamp(2.3rem,9vw,5rem);line-height:1.02;margin:14px 0;background:linear-gradient(100deg,#fff,#ffb6da 48%,#c5b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem,6vw,3rem);margin:10px 0 14px}p{color:var(--muted);line-height:1.7}
+.card{background:#ffffff10;border:1px solid #ffffff24;border-radius:28px;padding:clamp(22px,5vw,38px);backdrop-filter:blur(12px);box-shadow:0 20px 70px #0004}
+.primary,.secondary{padding:14px 22px;border-radius:999px;font-weight:800;transition:.2s}
+.primary{color:#25152c;background:linear-gradient(100deg,#ffacd2,#c8b8ff);box-shadow:0 8px 28px #ed8fc744}
+.secondary{background:#ffffff12;border:1px solid #ffffff38;color:white}
+.primary:active,.secondary:active{transform:scale(.97)}
+input,textarea{width:100%;border-radius:15px;border:1px solid #ffffff35;background:#ffffff10;color:white;padding:14px;outline:none;margin:8px 0}
+input::placeholder,textarea::placeholder{color:#bdb1ce}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.small{font-size:.85rem;color:#bdb1ce}.spark{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#fff9 1px,transparent 1.5px);background-size:47px 47px;opacity:.18}
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--pink),var(--lilac));z-index:20;width:0;transition:width .4s}
+.back{position:absolute;top:18px;left:18px;background:#ffffff14;color:#fff;border:1px solid #ffffff2a;border-radius:99px;padding:9px 14px;z-index:4}
+.heart-tree{height:250px;position:relative;margin:8px auto 16px;max-width:340px}
+.trunk{position:absolute;bottom:4px;left:50%;width:15px;height:105px;transform:translateX(-50%);background:linear-gradient(90deg,#754b52,#d49a83,#754b52);border-radius:10px}
+.branch{position:absolute;bottom:75px;left:50%;height:7px;width:115px;background:#bd897f;border-radius:10px;transform-origin:left}
+.branch.a{transform:rotate(-38deg)}.branch.b{transform:rotate(218deg)}
+.heart{position:absolute;color:#ff8fbd;font-size:27px;animation:pulse 1.5s infinite alternate;filter:drop-shadow(0 0 8px #ff79b5)}
+@keyframes pulse{to{transform:scale(1.22)}}
+.cake{font-size:112px;line-height:1.4;filter:drop-shadow(0 12px 20px #0005)}
+.flames{font-size:34px;letter-spacing:13px;margin-bottom:-10px}
+.balloon-grid{display:grid;grid-template-columns:repeat(3,minmax(75px,1fr));gap:14px;max-width:430px;margin:25px auto}
+.balloon{height:112px;border-radius:55% 55% 48% 48%;position:relative;color:#35233f;font-size:30px;box-shadow:inset -10px -8px 0 #0001;transition:.2s}
+.balloon:after{content:"";position:absolute;bottom:-18px;left:50%;height:22px;border-left:1px solid #ffffff80}
+.balloon:nth-child(3n+1){background:#ff9bc8}.balloon:nth-child(3n+2){background:#b9a6ff}.balloon:nth-child(3n){background:#ffd28b}
+.balloon.popped{opacity:.12;transform:scale(.1);pointer-events:none}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.photo{aspect-ratio:1;border-radius:18px;background:linear-gradient(135deg,#604a7b,#d98bb9);overflow:hidden;display:grid;place-items:center;color:#fff9;font-size:2rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+.note{white-space:pre-wrap;background:#fff9f2;color:#523c57;border-radius:20px;padding:24px;text-align:left;line-height:1.8}
+.party{font-size:clamp(3rem,15vw,7rem);margin:10px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:10}
+@media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div><canvas id="confetti"></canvas>
+<section class="screen active" id="s0"><div class="spark"></div><div class="wrap card">
+<div class="eyebrow">A little surprise is waiting</div><div style="font-size:3.4rem;margin:12px">🎁</div>
+<h1>Hey, Fahim!</h1><p>Someone made a little birthday journey just for you.<br>Ready to unlock your surprise?</p>
+<input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter the secret PIN (try 1234)" aria-label="Secret PIN">
+<div class="actions"><button class="primary" onclick="unlock()">Unlock surprise ✨</button></div><p class="small" id="pinMsg">Hint: the demo PIN is 1234. You can change it in the code.</p>
+</div></section>
+<section class="screen" id="s1"><div class="spark"></div><div class="wrap">
+<div class="eyebrow">Today is all about you</div><h1>Happy Birthday,<br>Fahim!</h1><p>May your day be full of laughter, good memories and beautiful surprises.</p>
+<div class="party">🎉 🎂 🎈</div><button class="primary" onclick="go(2)">Let's celebrate →</button></div></section>
+<section class="screen" id="s2"><button class="back" onclick="go(1)">← Back</button><div class="wrap card">
+<div class="eyebrow">A tree of good wishes</div><h2>For all the happiness ahead</h2>
+<div class="heart-tree"><div class="trunk"></div><div class="branch a"></div><div class="branch b"></div>
+<span class="heart" style="left:34%;top:10%">♥</span><span class="heart" style="left:49%;top:0%;animation-delay:.3s">♥</span><span class="heart" style="left:62%;top:14%;animation-delay:.6s">♥</span><span class="heart" style="left:23%;top:31%;animation-delay:.8s">♥</span><span class="heart" style="left:44%;top:27%;animation-delay:.2s">♥</span><span class="heart" style="left:68%;top:34%;animation-delay:.5s">♥</span><span class="heart" style="left:38%;top:48%;animation-delay:.7s">♥</span><span class="heart" style="left:57%;top:49%;animation-delay:.4s">♥</span></div>
+<p>May every little heart on this tree remind you that good things are growing in your life.</p><button class="primary" onclick="go(3)">Next surprise →</button></div></section>
+<section class="screen" id="s3"><button class="back" onclick="go(2)">← Back</button><div class="wrap card">
+<div class="eyebrow">Make a birthday wish</div><h2>Your cake is ready!</h2><div class="flames" id="flames">🕯️ 🕯️ 🕯️</div><div class="cake">🎂</div><p id="cakeMsg">Take a breath, make a wish, then blow out the candles.</p>
+<div class="actions"><button class="primary" onclick="blow()">Blow out candles</button><button class="secondary" onclick="go(4)">Continue →</button></div></div></section>
+<section class="screen" id="s4"><button class="back" onclick="go(3)">← Back</button><div class="wrap card">
+<div class="eyebrow">A tiny birthday game</div><h2>Pop the balloons!</h2><p>Tap every balloon to reveal a little wish.</p><div class="balloon-grid" id="balloons"></div><p id="popMsg" aria-live="polite">0 / 6 popped</p><button class="primary" onclick="go(5)">See memories →</button></div></section>
+<section class="screen" id="s5"><button class="back" onclick="go(4)">← Back</button><div class="wrap card">
+<div class="eyebrow">Little moments, big memories</div><h2>Memory gallery</h2><p>Add photos from your phone. They appear here as a preview on this device.</p>
+<input type="file" id="photos" accept="image/*" multiple><div class="gallery" id="gallery"><div class="photo">📷</div><div class="photo">🌟</div><div class="photo">💜</div></div>
+<p class="small">Note: selected photos are local previews. To share them with everyone, upload the images to the website repository.</p><button class="primary" onclick="go(6)">Next →</button></div></section>
+<section class="screen" id="s6"><button class="back" onclick="go(5)">← Back</button><div class="wrap card">
+<div class="eyebrow">A message from the heart</div><h2>A little birthday letter</h2>
+<div class="note">Dear Fahim,
+
+Wishing you a very happy birthday! May this new year bring you exciting opportunities, great achievements and countless reasons to smile.
+
+Keep being yourself, keep dreaming big, and make wonderful memories.
+
+Have an amazing day!
+
+— Your friend</div>
+<p>Add a voice message if you want to make this surprise more personal.</p><input type="file" id="audio" accept="audio/*"><audio id="player" controls style="display:none;width:100%;margin-top:10px"></audio>
+<button class="primary" onclick="go(7)">Continue →</button></div></section>
+<section class="screen" id="s7"><div class="spark"></div><div class="wrap card">
+<div class="eyebrow">The birthday party</div><h1>Let's celebrate!</h1><div class="party">🎊 🥳 🎈 🎁</div><p>Here's to another year of fun, friendship and unforgettable moments.</p>
+<div class="actions"><button class="primary" onclick="burst();go(8)">One last surprise →</button></div></div></section>
+<section class="screen" id="s8"><div class="spark"></div><div class="wrap card">
+<div class="eyebrow">Made with good wishes</div><div class="party">💖</div><h1>Happy Birthday,<br>Fahim!</h1><p>Hope this little surprise made your day brighter.<br>Keep smiling and enjoy your special day!</p>
+<div class="actions"><button class="primary" onclick="burst()">Celebrate again ✨</button><button class="secondary" onclick="go(0)">Replay journey</button></div><p class="small">A birthday surprise made especially for you.</p></div></section>
+<script>
+const total=9;let popped=0;
+function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('progress').style.width=((n+1)/total*100)+'%';window.scrollTo(0,0);if(n===1||n===7||n===8)burst()}
+function unlock(){const p=document.getElementById('pin').value;if(p==='1234'){go(1)}else{document.getElementById('pinMsg').textContent='That PIN did not match. Try 1234 for this demo.'}}
+function blow(){document.getElementById('flames').textContent='💨 💨 💨';document.getElementById('cakeMsg').textContent='Wish sent! May it come true. ✨';burst()}
+const wishes=['You deserve all the good things!','Keep shining, Fahim!','More adventures are waiting!','May your dreams get closer!','Stay awesome and keep smiling!','Wishing you a brilliant year!'];
+const balloonBox=document.getElementById('balloons');wishes.forEach((w,i)=>{let b=document.createElement('button');b.className='balloon';b.textContent='🎈';b.setAttribute('aria-label','Pop balloon '+(i+1));b.onclick=()=>{if(b.classList.contains('popped'))return;b.classList.add('popped');popped++;document.getElementById('popMsg').textContent=popped+' / 6 popped — '+w;burst(14)};balloonBox.appendChild(b)});
+document.getElementById('photos').addEventListener('change',e=>{const g=document.getElementById('gallery');g.innerHTML='';[...e.target.files].slice(0,12).forEach(f=>{const d=document.createElement('div');d.className='photo';const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Selected memory';d.appendChild(im);g.appendChild(d)})});
+document.getElementById('audio').addEventListener('change',e=>{const f=e.target.files[0];if(f){const a=document.getElementById('player');a.src=URL.createObjectURL(f);a.style.display='block'}});
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let bits=[];function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}addEventListener('resize',resize);resize();
+function burst(count=90){for(let i=0;i<count;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:Math.random()*-8-2,life:80+Math.random()*35,size:3+Math.random()*5,h:Math.random()*360})}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life-->0);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.14;ctx.fillStyle=`hsl(${b.h} 90% 72%)`;ctx.fillRect(b.x,b.y,b.size,b.size*1.5)});requestAnimationFrame(draw)}draw();
+</script>
+</body></html>
