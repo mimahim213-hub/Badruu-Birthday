@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100817">
+<title>Happy Birthday Badruu</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gold: #e9c77b;
+  --pink: #ff9fc8;
+  --purple: #b99aff;
+  --dark: #100817;
+  --glass: rgba(255,255,255,.075);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, #392044 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 80%, #261637 0%, transparent 45%),
+    var(--dark);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white 99%, transparent),
+    radial-gradient(2px 2px at 70% 60%, white 99%, transparent),
+    radial-gradient(1px 1px at 40% 80%, white 99%, transparent),
+    radial-gradient(2px 2px at 90% 15%, white 99%, transparent);
+  background-size: 190px 190px;
+  animation: stars 18s linear infinite;
+  z-index: 0;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-190px); }
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 35px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: screenIn .9s ease both;
+}
+
+.screen.active { display: flex; }
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2, .serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+h1 {
+  font-size: clamp(48px, 12vw, 88px);
+  line-height: 1.02;
+  font-weight: 600;
+  background: linear-gradient(110deg, #fff0c9, #e9c77b, #ffb8d8, #fff0c9);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShine 6s linear infinite;
+}
+
+@keyframes goldShine {
+  to { background-position: 250% center; }
+}
+
+h2 {
+  font-size: clamp(35px, 8vw, 58px);
+  color: #ffe5bd;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: #d6c7df;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 16px auto 25px;
+}
+
+.glass {
+  width: min(100%, 510px);
+  padding: 32px 24px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 25px;
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.25),
+              inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.btn {
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50px;
+  padding: 14px 29px;
+  color: #24152b;
+  background: linear-gradient(110deg, #f8dba0, #f5a9cb);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(236,172,203,.22);
+  transition: transform .25s, box-shadow .25s, filter .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(236,172,203,.35);
+  filter: brightness(1.08);
+}
+
+.btn:active { transform: scale(.96); }
+
+.btn.secondary {
+  background: transparent;
+  color: #f4d9ee;
+  border-color: rgba(255,255,255,.25);
+  box-shadow: none;
+}
+
+.pin-input {
+  width: 190px;
+  padding: 14px;
+  margin: 18px 0;
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 9px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  outline: none;
+}
+
+.pin-input:focus { border-color: var(--gold); }
+
+.error {
+  color: #ff9da9;
+  font-size: 12px;
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 18px 0;
+  letter-spacing: 12px;
+}
+
+.small-note {
+  color: #bcaec6;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 20px;
+}
+
+/* Floating decorative lights */
+.glow {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow.one { background: #d66bba; top: 8%; left: -70px; }
+.glow.two { background: #8b72e9; bottom: 5%; right: -70px; }
+
+/* Heart tree */
+.tree {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin: 25px auto;
+  animation: treeFloat 4s ease-in-out infinite;
+}
+
+@keyframes treeFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.tree-heart {
+  position: absolute;
+  font-size: 25px;
+  filter: drop-shadow(0 0 8px rgba(255,120,180,.5));
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+  0%,100% { transform: scale(.95); }
+  50% { transform: scale(1.18); }
+}
+
+.tree-trunk {
+  position: absolute;
+  width: 13px;
+  height: 85px;
+  background: linear-gradient(90deg, #6e3c3a, #d39a72, #75413d);
+  left: 119px;
+  bottom: 8px;
+  border-radius: 10px;
+}
+
+.tree-branch {
+  position: absolute;
+  height: 7px;
+  background: #a66c62;
+  border-radius: 10px;
+  transform-origin: left center;
+}
+.tree-branch.b1 { width: 65px; left: 122px; top: 170px; transform: rotate(-45deg); }
+.tree-branch.b2 { width: 60px; left: 128px; top: 145px; transform: rotate(-135deg); }
+.tree-branch.b3 { width: 55px; left: 124px; top: 120px; transform: rotate(-40deg); }
+
+/* Cake */
+.cake {
+  position: relative;
+  width: 190px;
+  height: 150px;
+  margin: 35px auto 20px;
+}
+
+.cake-base {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 75px;
+  border-radius: 12px 12px 20px 20px;
+  background: linear-gradient(90deg, #a84f76, #f3a6c5, #b45b82);
+  box-shadow: 0 15px 30px rgba(0,0,0,.3);
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 62px;
+  left: 0;
+  width: 190px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffd9e8;
+}
+
+.cake-cream {
+  position: absolute;
+  bottom: 48px;
+  left: 0;
+  width: 190px;
+  height: 25px;
+  background: #ffe7ee;
+  border-radius: 0 0 50% 50%;
+}
+
+.candle {
+  position: absolute;
+  bottom: 99px;
+  left: 91px;
+  width: 9px;
+  height: 40px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(45deg, #fff 0 5px, #e7a0c7 5px 10px);
+}
+
+.flame {
+  position: absolute;
+  width: 14px;
+  height: 22px;
+  left: 88px;
+  bottom: 137px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 50% 65%, #fff8c4 0 18%, #ffbd55 45%, #ff713c 75%);
+  filter: drop-shadow(0 0 10px #ffad4d);
+  animation: flameFlicker .25s infinite alternate;
+  transform-origin: bottom;
+}
+
+@keyframes flameFlicker {
+  from { transform: rotate(-5deg) scale(1); }
+  to { transform: rotate(5deg) scale(1.1); }
+}
+
+.flame.off {
+  opacity: 0;
+  transform: scale(.2);
+  transition: .3s;
+}
+
+/* Balloons */
+.balloon-area {
+  position: relative;
+  width: min(100%, 500px);
+  height: 340px;
+  margin: 15px auto;
+}
+
+.balloon {
+  position: absolute;
+  width: 66px;
+  height: 86px;
+  border-radius: 50% 50% 46% 46%;
+  cursor: pointer;
+  box-shadow: inset -9px -8px 15px rgba(0,0,0,.12),
+              inset 8px 7px 13px rgba(255,255,255,.3),
+              0 8px 22px rgba(0,0,0,.2);
+  animation: balloonFloat 3s ease-in-out infinite;
+  transition: opacity .25s, transform .25s;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 28px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid currentColor;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 75px;
+  background: rgba(255,255,255,.45);
+  top: 88px;
+  left: 33px;
+}
+
+.balloon.popped {
+  opacity: 0;
+  transform: scale(1.8);
+  pointer-events: none;
+}
+
+@keyframes balloonFloat {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -12px; }
+}
+
+.balloon-message {
+  position: absolute;
+  display: none;
+  width: 145px;
+  padding: 12px;
+  border-radius: 13px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #ffe9bd;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.25;
+  animation: messageRise .8s ease both;
+}
+
+@keyframes messageRise {
+  from { opacity: 0; transform: translateY(25px) scale(.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Letter and gallery */
+.letter {
+  text-align: left;
+  color: #eaddea;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.photo-slot {
+  min-height: 125px;
+  border-radius: 15px;
+  border: 1px dashed rgba(255,255,255,.3);
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #d8c7e2;
+  font-size: 11px;
+  padding: 8px;
+}
+
+.footer {
+  margin-top: 28px;
+  color: #9f8da9;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 380px) {
+  .glass { padding: 25px 17px; }
+  .balloon { width: 57px; height: 76px; }
+  .gallery { gap: 6px; }
+  .photo-slot { min-height: 100px; }
+}
+</style>
+</head>
+
+<body>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<!-- SCREEN 1: PIN ENTRY -->
+<section class="screen active" id="pinScreen">
+  <div class="glass">
+    <div class="eyebrow">A little surprise awaits</div>
+    <div style="font-size:48px;margin-bottom:12px;">✦</div>
+    <h1 style="font-size:clamp(43px,10vw,68px);">For Badruu</h1>
+    <div class="ornament">✧ ♡ ✧</div>
+    <p class="subtitle">
+      A special little world has been created just for you.
+      Enter the secret code to begin.
+    </p>
+
+    <input
+      class="pin-input"
+      id="pinInput"
+      type="password"
+      inputmode="numeric"
+      maxlength="4"
+      placeholder="••••"
+      aria-label="Enter secret PIN"
+    >
+
+    <div class="error" id="pinError"></div>
+
+    <button class="btn" onclick="checkPin()">
+      ENTER THE SURPRISE &nbsp; → 
+    </button>
+
+    <div class="small-note">MADE WITH LOVE · JUST FOR YOU</div>
+  </div>
+</section>
+
+
+<!-- SCREEN 2: WELCOME -->
+<section class="screen" id="welcomeScreen">
+  <div class="eyebrow">A special day · A special person</div>
+
+  <div style="font-size:55px;margin-bottom:20px;">
+    ✨ 🎀 ✨
+  </div>
+
+  <h1>Happy Birthday</h1>
+  <h2 style="font-size:clamp(48px,12vw,76px);color:#f4b5d3;">
+    Badruu!
+  </h2>
+
+  <div class="ornament">✧ ♡ ✧</div>
+
+  <p class="subtitle">
+    Today is not just another day.
+    It's a day to celebrate someone truly special.
+    So get ready for a little journey filled with love,
+    memories and surprises.
+  </p>
+
+  <button class="btn" onclick="goToScreen('treeScreen')">
+    BEGIN THE JOURNEY &nbsp; ✦
+  </button>
+
+  <div class="footer">A LITTLE WORLD MADE FOR YOU</div>
+</section>
+
+
+<!-- SCREEN 3: HEART TREE -->
+<section class="screen" id="treeScreen">
+  <div class="eyebrow">Chapter 01 · A tree of wishes</div>
+
+  <h2>A Tree Full of Love</h2>
+
+  <p class="subtitle">
+    Every little heart represents a beautiful wish.
+    May your life always be filled with happiness,
+    kindness and endless reasons to smile.
+  </p>
+
+  <div class="tree" id="heartTree">
+    <div class="tree-trunk"></div>
+    <div class="tree-branch b1"></div>
+    <div class="tree-branch b2"></div>
+    <div class="tree-branch b3"></div>
+
+    <span class="tree-heart" style="left:100px;top:5px;">💗</span>
+    <span class="tree-heart" style="left:65px;top:30px;animation-delay:.3s;">💕</span>
+    <span class="tree-heart" style="left:135px;top:30px;animation-delay:.7s;">💖</span>
+    <span class="tree-heart" style="left:35px;top:65px;animation-delay:.5s;">💗</span>
+    <span class="tree-heart" style="left:95px;top:60px;animation-delay:1s;">❤️</span>
+    <span class="tree-heart" style="left:160px;top:65px;animation-delay:.2s;">💕</span>
+    <span class="tree-heart" style="left:65px;top:100px;animation-delay:.8s;">💖</span>
+    <span class="tree-heart" style="left:130px;top:105px;animation-delay:.4s;">💗</span>
+    <span class="tree-heart" style="left:95px;top:135px;animation-delay:1.2s;">💞</span>
+  </div>
+
+  <div class="glass">
+    <h2 style="font-size:34px;">A Wish for You</h2>
+    <p class="subtitle" style="margin-bottom:0;">
+      May your dreams grow bigger, your smile shine brighter
+      and every new year bring you wonderful opportunities.
+      Keep being the amazing person you are.
+    </p>
+  </div>
+
+  <button class="btn" style="margin-top:25px;"
+    onclick="goToScreen('cakeScreen')">
+    NEXT SURPRISE &nbsp; →
+  </button>
+
+  <div class="footer">WITH EVERY HEARTFELT WISH</div>
+</section><!-- SCREEN 4: BIRTHDAY CAKE -->
+<section class="screen" id="cakeScreen">
+  <div class="eyebrow">Chapter 02 · Make a wish</div>
+
+  <h2>A Cake Just for You</h2>
+
+  <p class="subtitle">
+    Close your eyes, make a beautiful wish
+    and let this special moment become a memory.
+  </p>
+
+  <div class="cake" id="birthdayCake">
+    <div class="cake-base"></div>
+    <div class="cake-cream"></div>
+    <div class="cake-top"></div>
+    <div class="candle"></div>
+    <div class="flame" id="candleFlame"></div>
+  </div>
+
+  <div class="glass">
+    <h2 style="font-size:32px;">Make a Wish!</h2>
+    <p class="subtitle" id="candleMessage">
+      Tap the button below to blow out your candle.
+    </p>
+
+    <button class="btn" id="candleButton"
+      onclick="blowCandle()">
+      BLOW OUT THE CANDLE
+    </button>
+  </div>
+
+  <button class="btn secondary" id="cakeNext"
+    style="margin-top:20px;display:none;"
+    onclick="goToScreen('balloonScreen')">
+    LET'S CELEBRATE &nbsp; →
+  </button>
+
+  <div class="footer">ONE WISH · INFINITE POSSIBILITIES</div>
+</section>
+
+
+<!-- SCREEN 5: FIVE BALLOONS -->
+<section class="screen" id="balloonScreen">
+  <div class="eyebrow">Chapter 03 · Little surprises</div>
+
+  <h2>Pop the Balloons!</h2>
+
+  <p class="subtitle">
+    Five balloons, five little messages.
+    Tap each balloon and discover what's waiting inside.
+  </p>
+
+  <div class="glass">
+    <div style="color:var(--gold);font-size:12px;letter-spacing:2px;">
+      YOUR SURPRISES
+    </div>
+
+    <h2 style="font-size:30px;margin:8px 0;">
+      <span id="popCount">0</span> / 5
+    </h2>
+
+    <div style="height:5px;background:rgba(255,255,255,.12);
+      border-radius:10px;overflow:hidden;margin:12px 0;">
+      <div id="popProgress"
+        style="height:100%;width:0%;background:linear-gradient(90deg,#f3a4c8,#e9c77b);
+        transition:width .5s;border-radius:10px;">
+      </div>
+    </div>
+  </div>
+
+  <div class="balloon-area" id="balloonArea">
+
+    <!-- BALLOON 1 -->
+    <div class="balloon"
+      data-index="0"
+      style="left:8%;top:35px;background:linear-gradient(135deg,#ff9ebd,#e94f91);color:#e94f91;"
+      onclick="popBalloon(0)">
+    </div>
+    <div class="balloon-message"
+      id="message0"
+      style="left:0%;top:135px;">
+      You deserve endless happiness!
+    </div>
+
+    <!-- BALLOON 2 -->
+    <div class="balloon"
+      data-index="1"
+      style="left:37%;top:5px;background:linear-gradient(135deg,#b8a2ff,#8062e9);color:#8062e9;"
+      onclick="popBalloon(1)">
+    </div>
+    <div class="balloon-message"
+      id="message1"
+      style="left:30%;top:110px;">
+      Keep dreaming, keep shining!
+    </div>
+
+    <!-- BALLOON 3 -->
+    <div class="balloon"
+      data-index="2"
+      style="right:7%;top:45px;background:linear-gradient(135deg,#8ee5d2,#37b99e);color:#37b99e;"
+      onclick="popBalloon(2)">
+    </div>
+    <div class="balloon-message"
+      id="message2"
+      style="right:0%;top:150px;">
+      May your dreams come true!
+    </div>
+
+    <!-- BALLOON 4 -->
+    <div class="balloon"
+      data-index="3"
+      style="left:20%;top:190px;background:linear-gradient(135deg,#ffe49b,#e9ad48);color:#e9ad48;"
+      onclick="popBalloon(3)">
+    </div>
+    <div class="balloon-message"
+      id="message3"
+      style="left:8%;top:275px;">
+      Never stop being wonderful!
+    </div>
+
+    <!-- BALLOON 5 -->
+    <div class="balloon"
+      data-index="4"
+      style="right:20%;top:195px;background:linear-gradient(135deg,#a7c8ff,#568de9);color:#568de9;"
+      onclick="popBalloon(4)">
+    </div>
+    <div class="balloon-message"
+      id="message4"
+      style="right:5%;top:275px;">
+      This day is all about you!
+    </div>
+
+  </div>
+
+  <p class="subtitle" id="balloonHint">
+    Tap a balloon to reveal its message.
+  </p>
+
+  <button class="btn" id="celebrationNext"
+    style="display:none;"
+    onclick="goToScreen('celebrationScreen')">
+    UNLOCK THE FINAL SURPRISE &nbsp; ✨
+  </button>
+
+  <div class="footer">FIVE BALLOONS · FIVE WISHES</div>
+</section><!-- SCREEN 6: FINAL CELEBRATION -->
+<section class="screen" id="celebrationScreen">
+  <div class="eyebrow">Chapter 04 · The grand finale</div>
+
+  <div style="font-size:65px;margin-bottom:15px;">🎉 ✨ 🎂</div>
+
+  <h1 style="font-size:clamp(48px,12vw,82px);">
+    It's Your Day!
+  </h1>
+
+  <h2 style="color:#f4aaca;">Happy Birthday Badruu</h2>
+
+  <div class="ornament">✧ ♡ ✧</div>
+
+  <div class="glass">
+    <p class="subtitle" style="margin:0;">
+      Five little balloons, five special wishes,
+      and one big celebration!
+      May your journey ahead be filled with
+      unforgettable memories and beautiful moments.
+    </p>
+  </div>
+
+  <div style="font-size:42px;margin:25px 0;animation:treeFloat 2s infinite;">
+    🎊 🎈 🎊
+  </div>
+
+  <button class="btn" onclick="goToScreen('galleryScreen')">
+    SEE THE MEMORIES &nbsp; →
+  </button>
+
+  <div class="footer">THE CELEBRATION CONTINUES</div>
+</section>
+
+
+<!-- SCREEN 7: GALLERY -->
+<section class="screen" id="galleryScreen">
+  <div class="eyebrow">Chapter 05 · Little memories</div>
+
+  <h2>Beautiful Moments</h2>
+
+  <p class="subtitle">
+    Some moments are too beautiful to forget.
+    Here are three little spaces for special memories.
+  </p>
+
+  <div class="glass">
+    <div class="gallery">
+      <div class="photo-slot">
+        <div>♡<br>Memory 01</div>
+      </div>
+
+      <div class="photo-slot">
+        <div>♡<br>Memory 02</div>
+      </div>
+
+      <div class="photo-slot">
+        <div>♡<br>Memory 03</div>
+      </div>
+    </div>
+
+    <p class="small-note">
+      THREE LITTLE SPACES · COUNTLESS MEMORIES
+    </p>
+  </div>
+
+  <button class="btn" style="margin-top:25px;"
+    onclick="goToScreen('letterScreen')">
+    ONE LAST THING &nbsp; ♡
+  </button>
+
+  <div class="footer">MEMORIES ARE FOREVER</div>
+</section>
+
+
+<!-- SCREEN 8: BIRTHDAY LETTER -->
+<section class="screen" id="letterScreen">
+  <div class="eyebrow">A little note from the heart</div>
+
+  <h2>Dear Badruu,</h2>
+
+  <div class="glass">
+    <div class="letter">
+      <p>
+        On your special day, I just want to wish you
+        a life full of happiness, success and peace.
+      </p>
+
+      <br>
+
+      <p>
+        May every new chapter bring you something
+        beautiful. May you find courage in difficult
+        moments and joy in the little things.
+      </p>
+
+      <br>
+
+      <p>
+        Never stop believing in yourself.
+        Keep smiling, keep growing and keep being
+        the wonderful person you are.
+      </p>
+
+      <br>
+
+      <p style="color:#f5c5d9;">
+        Happy Birthday once again!
+      </p>
+
+      <br>
+
+      <p style="text-align:right;color:var(--gold);">
+        With best wishes,<br>
+        Someone who wishes you well.
+      </p>
+    </div>
+  </div>
+
+  <div class="ornament">✧ ♡ ✧</div>
+
+  <button class="btn" onclick="goToScreen('endingScreen')">
+    FINISH THE JOURNEY &nbsp; ✨
+  </button>
+
+  <div class="footer">A MESSAGE TO REMEMBER</div>
+</section>
+
+
+<!-- SCREEN 9: ENDING -->
+<section class="screen" id="endingScreen">
+  <div style="font-size:65px;margin-bottom:20px;">
+    💗 ✨ 💗
+  </div>
+
+  <div class="eyebrow">The end of this little journey</div>
+
+  <h1 style="font-size:clamp(48px,12vw,85px);">
+    Stay Amazing
+  </h1>
+
+  <h2 style="color:#f3b4d0;">Badruu!</h2>
+
+  <p class="subtitle">
+    This little birthday world may end here,
+    but the wishes inside it are endless.
+    Have the most wonderful birthday!
+  </p>
+
+  <div class="ornament">✧ ♡ ✧</div>
+
+  <button class="btn secondary"
+    onclick="goToScreen('welcomeScreen')">
+    REPLAY THE JOURNEY ↻
+  </button>
+
+  <div class="footer">MADE ESPECIALLY FOR BADRUU</div>
+</section><script>
+/* ==================================
+   GLOBAL SETTINGS
+================================== */
+
+const SECRET_PIN = "1232";
+
+let audioContext = null;
+let musicTimer = null;
+let musicStarted = false;
+let popped = [false, false, false, false, false];
+let candleBlown = false;
+
+
+/* ==================================
+   AUDIO ENGINE
+================================== */
+
+function initAudio() {
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext ||
+                     window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    audioContext = new AudioCtx();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+}
+
+function playTone(freq, duration, type = "sine", volume = 0.08) {
+  const ctx = initAudio();
+  if (!ctx) return;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+  gain.gain.setValueAtTime(volume, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    ctx.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start();
+  osc.stop(ctx.currentTime + duration);
+}
+
+function buttonSound() {
+  playTone(620, 0.08, "sine", 0.035);
+  setTimeout(() => playTone(820, 0.09, "sine", 0.025), 45);
+}
+
+function transitionSound() {
+  playTone(440, 0.16, "sine", 0.045);
+  setTimeout(() => playTone(660, 0.2, "sine", 0.04), 90);
+}
+
+function candleSound() {
+  playTone(850, 0.12, "triangle", 0.06);
+  setTimeout(() => playTone(560, 0.24, "sine", 0.035), 80);
+}
+
+function balloonSound() {
+  const ctx = initAudio();
+  if (!ctx) return;
+
+  const bufferSize = ctx.sampleRate * 0.16;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) *
+              (1 - i / bufferSize);
+  }
+
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+
+  source.buffer = buffer;
+  gain.gain.setValueAtTime(0.17, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    ctx.currentTime + 0.16
+  );
+
+  source.connect(gain);
+  gain.connect(ctx.destination);
+  source.start();
+}
+
+function celebrationSound() {
+  const notes = [523, 659, 784, 1047, 784, 1047];
+
+  notes.forEach((note, i) => {
+    setTimeout(() => {
+      playTone(note, 0.35, "triangle", 0.07);
+    }, i * 160);
+  });
+}
+
+
+/* ==================================
+   BACKGROUND MUSIC
+   Original generated melody
+================================== */
+
+const melody = [
+  523, 659, 784, 659,
+  587, 698, 880, 698,
+  523, 659, 784, 1047,
+  880, 784, 659, 587
+];
+
+function startBackgroundMusic() {
+  if (musicStarted) return;
+
+  const ctx = initAudio();
+  if (!ctx) return;
+
+  musicStarted = true;
+
+  let index = 0;
+
+  function musicBeat() {
+    if (!musicStarted) return;
+
+    const note = melody[index % melody.length];
+
+    playTone(note, 0.65, "sine", 0.022);
+
+    if (index % 4 === 0) {
+      playTone(note / 2, 0.8, "triangle", 0.012);
+    }
+
+    index++;
+  }
+
+  musicBeat();
+  musicTimer = setInterval(musicBeat, 650);
+}
+
+
+/* ==================================
+   PIN SYSTEM
+================================== */
+
+function checkPin() {
+  const input = document.getElementById("pinInput");
+  const error = document.getElementById("pinError");
+
+  if (input.value === SECRET_PIN) {
+    buttonSound();
+
+    error.textContent = "";
+
+    // Music begins after successful entry
+    startBackgroundMusic();
+
+    goToScreen("welcomeScreen");
+  } else {
+    error.textContent = "Incorrect PIN. Please try again.";
+    input.value = "";
+    playTone(220, 0.18, "triangle", 0.05);
+  }
+}
+
+document.getElementById("pinInput")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      checkPin();
+    }
+  });
+
+
+/* ==================================
+   SCREEN NAVIGATION
+================================== */
+
+function goToScreen(screenId) {
+  buttonSound();
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const target = document.getElementById(screenId);
+
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  if (screenId === "celebrationScreen") {
+    setTimeout(celebrationSound, 350);
+    launchConfetti();
+  }
+}
+
+
+/* ==================================
+   CANDLE ACTION
+================================== */
+
+function blowCandle() {
+  if (candleBlown) return;
+
+  candleBlown = true;
+
+  document.getElementById("candleFlame")
+    .classList.add("off");
+
+  document.getElementById("candleMessage")
+    .textContent =
+    "Your wish has been sent to the universe. ✨";
+
+  document.getElementById("candleButton")
+    .textContent = "WISH MADE!";
+
+  candleSound();
+
+  document.getElementById("cakeNext").style.display =
+    "inline-block";
+}
+
+
+/* ==================================
+   BALLOON POP SYSTEM
+================================== */
+
+const balloonMessages = [
+  "You deserve endless happiness!",
+  "Keep dreaming, keep shining!",
+  "May your dreams come true!",
+  "Never stop being wonderful!",
+  "This day is all about you!"
+];
+
+function popBalloon(index) {
+  if (popped[index]) return;
+
+  popped[index] = true;
+
+  const balloon = document.querySelector(
+    '.balloon[data-index="' + index + '"]'
+  );
+
+  balloon.classList.add("popped");
+
+  const message = document.getElementById("message" + index);
+
+  message.textContent = balloonMessages[index];
+  message.style.display = "block";
+
+  balloonSound();
+
+  const count = popped.filter(Boolean).length;
+
+  document.getElementById("popCount").textContent = count;
+
+  document.getElementById("popProgress").style.width =
+    (count / 5 * 100) + "%";
+
+  if (count === 5) {
+    document.getElementById("balloonHint")
+      .textContent =
+      "All five wishes have been revealed! Your final surprise awaits.";
+
+    document.getElementById("celebrationNext")
+      .style.display = "inline-block";
+
+    setTimeout(celebrationSound, 500);
+  }
+}
+
+
+/* ==================================
+   CONFETTI EFFECT
+================================== */
+
+function launchConfetti() {
+  const colors = [
+    "#f5c86e", "#ff9fc8", "#b99aff",
+    "#8ee5d2", "#ffffff"
+  ];
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("div");
+
+    piece.style.position = "fixed";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.top = "-15px";
+    piece.style.width = "7px";
+    piece.style.height = "12px";
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+    piece.style.borderRadius = "2px";
+    piece.style.zIndex = "999";
+    piece.style.pointerEvents = "none";
+
+    document.body.appendChild(piece);
+
+    const fall = piece.animate([
+      {
+        transform: "translateY(0) rotate(0deg)",
+        opacity: 1
+      },
+      {
+        transform:
+          "translateY(105vh) rotate(720deg)",
+        opacity: 0.2
+      }
+    ], {
+      duration: 2500 + Math.random() * 2500,
+      easing: "ease-in"
+    });
+
+    fall.onfinish = () => piece.remove();
+  }
+}
+
+
+/* ==================================
+   GENERAL BUTTON INTERACTIONS
+================================== */
+
+document.querySelectorAll("button").forEach(button => {
+  button.addEventListener("pointerdown", () => {
+    if (button.disabled) return;
+    // Visual press effect
+    button.style.filter = "brightness(1.12)";
+  });
+
+  button.addEventListener("pointerup", () => {
+    button.style.filter = "";
+  });
+
+  button.addEventListener("pointercancel", () => {
+    button.style.filter = "";
+  });
+});
+
+
+/* ==================================
+   ACCESSIBILITY
+================================== */
+
+window.addEventListener("pageshow", () => {
+  window.scrollTo(0, 0);
+});
+</script>
+
+</body>
+</html>
