@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100817">
+<title>Happy Birthday Badruu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --gold: #e9c77b;
+    --pink: #ff9fc8;
+    --dark: #100817;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 15%, #392044 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 80%, #261637 0%, transparent 45%),
+        var(--dark);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 18px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: fadeIn 0.8s ease both;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    width: min(100%, 500px);
+    padding: 34px 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.gold { color: var(--gold); }
+.pink { color: var(--pink); }
+
+h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+h1 { font-size: clamp(40px, 10vw, 64px); line-height: 1.05; }
+h2 { font-size: clamp(32px, 8vw, 48px); }
+
+.glow {
+    text-shadow: 0 0 18px rgba(255, 180, 210, 0.45);
+}
+
+.badruu-name {
+    background: linear-gradient(110deg, #fff0c9, #e9c77b, #ffb8d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+p {
+    color: #e4d8eb;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.small-note {
+    font-size: 12px;
+    color: #bcaec6;
+}
+
+input[type="password"] {
+    width: 190px;
+    padding: 12px;
+    margin: 16px auto 8px;
+    display: block;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 6px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 14px;
+    outline: none;
+}
+
+.primary-btn {
+    margin-top: 18px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(110deg, #f8dba0, #f5a9cb);
+    color: #24152b;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(236, 172, 203, 0.25);
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+/* Tree */
+.tree-area {
+    position: relative;
+    width: 220px;
+    height: 210px;
+    margin: 20px auto;
+}
+
+.tree-crown {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 180px;
+    margin: 0 auto;
+    font-size: 24px;
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 85px;
+    background: linear-gradient(90deg, #6e3c3a, #c89068, #6e3c3a);
+    border-radius: 8px;
+}
+
+.tree-branch {
+    position: absolute;
+    bottom: 50px;
+    width: 45px;
+    height: 8px;
+    background: #a66c62;
+    border-radius: 6px;
+}
+
+.tree-branch.left {
+    left: 65px;
+    transform: rotate(35deg);
+}
+
+.tree-branch.right {
+    right: 65px;
+    transform: rotate(-35deg);
+}
+
+/* Cake */
+.cake {
+    position: relative;
+    width: 180px;
+    height: 150px;
+    margin: 25px auto 15px;
+}
+
+.cake-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+}
+
+.cake-bottom {
+    bottom: 0;
+    width: 170px;
+    height: 45px;
+    background: linear-gradient(90deg, #a84f76, #f3a6c5, #a84f76);
+}
+
+.cake-middle {
+    bottom: 42px;
+    width: 140px;
+    height: 36px;
+    background: #ffd9e8;
+}
+
+.cake-top {
+    bottom: 75px;
+    width: 110px;
+    height: 28px;
+    background: linear-gradient(90deg, #e9c77b, #fff0c9, #e9c77b);
+}
+
+.candle {
+    position: absolute;
+    bottom: 103px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 34px;
+    background: repeating-linear-gradient(45deg, #fff 0 5px, #e7a0c7 5px 10px);
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    bottom: 137px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 45% 45%;
+    background: radial-gradient(circle, #fff8c4 20%, #ffbd55 55%, #ff713c 80%);
+    filter: drop-shadow(0 0 8px #ffad4d);
+    animation: flicker 0.25s infinite alternate;
+}
+
+.flame.off {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.12); }
+}
+
+/* Balloons */
+.balloon-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.balloon-item {
+    position: relative;
+    width: 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.balloon {
+    width: 58px;
+    height: 74px;
+    border-radius: 50% 50% 46% 46%;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff9ebd, #e94f91);
+    box-shadow: inset -6px -6px 12px rgba(0,0,0,0.15), 0 6px 16px rgba(0,0,0,0.25);
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.balloon-item:nth-child(2) .balloon { background: linear-gradient(135deg, #b8a2ff, #8062e9); }
+.balloon-item:nth-child(3) .balloon { background: linear-gradient(135deg, #8ee5d2, #37b99e); }
+.balloon-item:nth-child(4) .balloon { background: linear-gradient(135deg, #ffe49b, #e9ad48); }
+.balloon-item:nth-child(5) .balloon { background: linear-gradient(135deg, #a7c8ff, #568de9); }
+
+.balloon.popped {
+    opacity: 0;
+    transform: scale(1.5);
+    pointer-events: none;
+}
+
+.balloon-string {
+    width: 1px;
+    height: 35px;
+    background: rgba(255,255,255,0.45);
+}
+
+.balloon-message {
+    display: none;
+    font-size: 11px;
+    color: #ffe9bd;
+    background: rgba(255,255,255,0.12);
+    padding: 6px;
+    border-radius: 8px;
+    margin-top: 4px;
+}
+
+.balloon-message.show {
+    display: block;
+}
+
+/* Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.photo-slot {
+    height: 115px;
+    border-radius: 14px;
+    border: 1px dashed rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    font-size: 24px;
+    color: var(--pink);
+}
+
+.photo-slot input {
+    display: none;
+}
+
+.photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Letter */
+.letter {
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.75;
+    color: #f0e4f2;
+    margin: 15px 0;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0.2;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- PIN SCREEN -->
+<section class="screen active" id="pinScreen">
+    <div class="card">
+        <div class="welcome-icon">🎁</div>
+        <p class="gold">A little surprise is waiting...</p>
+        <h1 class="glow">For <span class="pink">Badruu</span></h1>
+        <p>Someone has prepared something special for you.</p>
+
+        <input
+            type="password"
+            id="pinInput"
+            placeholder="Enter PIN"
+            maxlength="4"
+            inputmode="numeric"
+        >
+
+        <p id="pinError" class="small-note"></p>
+
+        <button class="primary-btn" onclick="checkPin()">
+            Unlock Your Surprise ✨
+        </button>
+    </div>
+</section>
+
+
+<!-- WELCOME SCREEN -->
+<section class="screen" id="welcomeScreen">
+    <div class="card">
+        <div class="welcome-icon">🎂</div>
+
+        <p class="gold">A special day for a special person</p>
+
+        <div style="
+            margin:18px auto;
+            padding:14px;
+            border:1px solid rgba(247,213,139,.5);
+            border-radius:16px;
+            background:rgba(247,213,139,.09);
+        ">
+            <p class="gold" style="font-size:1.15rem;font-weight:bold;">
+                22 February 2027
+            </p>
+            <h2 style="margin:5px 0;color:#ffe1a6;">
+                14th Birthday
+            </h2>
+            <p style="margin:0;font-size:.9rem;">
+                A beautiful new chapter begins!
+            </p>
+        </div>
+
+        <div style="
+            margin:22px 0 10px;
+            padding:20px 15px;
+            border-radius:20px;
+            border:1px solid rgba(255,182,201,.45);
+            background:linear-gradient(
+                135deg,
+                rgba(255,142,174,.17),
+                rgba(167,139,250,.17)
+            );
+            box-shadow:0 0 25px rgba(255,142,174,.12);
+        ">
+            <div style="font-size:2.5rem;">🩺</div>
+
+            <p class="gold" style="font-weight:bold;font-size:1.1rem;">
+                HER BIGGEST DREAM
+            </p>
+
+            <h2 style="color:#ffd6e2;margin:8px 0;">
+                Future Doctor
+            </h2>
+
+            <p style="margin:0;">
+                One day, may you wear that white coat,
+                save lives and make your dream come true.
+            </p>
+
+            <div style="font-size:1.5rem;margin-top:12px;">
+                👩‍⚕️ ✨
+            </div>
+        </div>
+
+        <h1 class="badruu-name glow">
+            Happy Birthday
+        </h1>
+
+        <h1 class="badruu-name">
+            Badruu
+        </h1>
+
+        <p>
+            Today is all about you, your dreams,
+            your happiness and the beautiful journey ahead.
+        </p>
+
+        <div style="font-size:2rem;margin:18px 0;">
+            🩺 💗 🎈
+        </div>
+
+        <p class="small-note">
+            A little journey filled with love and surprises.
+        </p>
+
+        <button class="primary-btn" onclick="goTo('treeScreen')">
+            Begin Your Journey →
+        </button>
+    </div>
+</section>
+
+
+<!-- HEART TREE SCREEN -->
+<section class="screen" id="treeScreen">
+    <div class="card">
+        <p class="gold">A tree of wishes</p>
+
+        <h2 class="glow">
+            A Heart Full of Dreams
+        </h2>
+
+        <p>
+            May your life grow beautifully,
+            just like this little tree.
+        </p>
+
+        <div class="tree-area">
+
+            <div class="tree-crown">
+                <span>💗</span>
+                <span>💕</span>
+                <span>💖</span>
+                <span>❤️</span>
+                <span>💗</span>
+                <span>💞</span>
+                <span>💖</span>
+                <span>💕</span>
+                <span>❤️</span>
+                <span>💗</span>
+                <span>💖</span>
+                <span>💞</span>
+                <span>💗</span>
+                <span>💕</span>
+                <span>💖</span>
+            </div>
+
+            <div class="tree-branch left"></div>
+            <div class="tree-branch right"></div>
+            <div class="tree-trunk"></div>
+
+        </div>
+
+        <p>
+            Keep dreaming. Keep growing.
+            Your future is full of possibilities.
+        </p>
+
+        <button class="primary-btn" onclick="goTo('cakeScreen')">
+            Next Surprise →
+        </button>
+    </div>
+</section>
+<!-- CELEBRATION SCREEN -->
+<section class="screen" id="celebrationScreen">
+    <div class="card">
+        <div class="welcome-icon">🎉</div>
+
+        <p class="gold">The moment we've been waiting for!</p>
+
+        <h1 class="glow">
+            It's Your Day!
+        </h1>
+
+        <h1 class="badruu-name">
+            Badruu!
+        </h1>
+
+        <div style="font-size:3rem;margin:20px 0;">
+            🎊 🎂 🎈 💗
+        </div>
+
+        <p>
+            May this year bring you closer to your dreams,
+            fill your days with happiness,
+            and give you countless reasons to smile.
+        </p>
+
+        <p class="gold">
+            Happy Birthday Once Again!
+        </p>
+
+        <button class="primary-btn"
+            onclick="goTo('galleryScreen')">
+            See Your Memories →
+        </button>
+    </div>
+</section>
+
+
+<!-- GALLERY SCREEN -->
+<section class="screen" id="galleryScreen">
+    <div class="card">
+        <p class="gold">A little collection of memories</p>
+
+        <h2 class="glow">Beautiful Moments</h2>
+
+        <p>
+            You can add three special photos here.
+        </p>
+
+        <div class="gallery-grid">
+
+            <label class="photo-slot">
+                <span id="photoIcon1">＋</span>
+                <img id="photo1" style="display:none;">
+                <input type="file" accept="image/*"
+                    onchange="loadPhoto(event,1)">
+            </label>
+
+            <label class="photo-slot">
+                <span id="photoIcon2">＋</span>
+                <img id="photo2" style="display:none;">
+                <input type="file" accept="image/*"
+                    onchange="loadPhoto(event,2)">
+            </label>
+
+            <label class="photo-slot">
+                <span id="photoIcon3">＋</span>
+                <img id="photo3" style="display:none;">
+                <input type="file" accept="image/*"
+                    onchange="loadPhoto(event,3)">
+            </label>
+
+        </div>
+
+        <p class="small-note">
+            Tap a box to choose a photo from your device.
+        </p>
+
+        <button class="primary-btn"
+            onclick="goTo('letterScreen')">
+            One More Thing →
+        </button>
+    </div>
+</section>
+
+
+<!-- BIRTHDAY LETTER SCREEN -->
+<section class="screen" id="letterScreen">
+    <div class="card">
+        <p class="gold">A little message for you</p>
+
+        <h2 class="glow">Dear Badruu,</h2>
+
+        <div class="letter">
+            On your special day, I wish you a life full
+            of happiness, good health and beautiful
+            opportunities.
+
+            <br><br>
+
+            Never stop believing in yourself.
+            Keep working towards your dreams,
+            especially your dream of becoming a doctor.
+
+            <br><br>
+
+            May you find the strength to overcome
+            every challenge and the courage to keep
+            moving forward.
+
+            <br><br>
+
+            You deserve a future filled with success,
+            peace and countless happy moments.
+
+            <br><br>
+
+            <span class="gold">
+                Wishing you the happiest birthday!
+            </span>
+        </div>
+
+        <button class="primary-btn"
+            onclick="goTo('endingScreen')">
+            Read the Final Surprise →
+        </button>
+    </div>
+</section>
+
+
+<!-- ENDING SCREEN -->
+<section class="screen" id="endingScreen">
+    <div class="card">
+        <div class="welcome-icon">💗</div>
+
+        <p class="gold">Every beautiful journey has a beginning...</p>
+
+        <h1 class="badruu-name glow">
+            Happy Birthday
+        </h1>
+
+        <h1 class="badruu-name">
+            Badruu!
+        </h1>
+
+        <p>
+            May your story be filled with wonderful
+            chapters, unforgettable memories
+            and dreams that come true.
+        </p>
+
+        <div style="font-size:2.5rem;margin:20px;">
+            🩺 ✨ 🎂 💖
+        </div>
+
+        <p class="gold">
+            This is your day. Enjoy every moment!
+        </p>
+
+        <button class="primary-btn"
+            onclick="restartSite()">
+            Replay the Surprise ↻
+        </button>
+
+        <p class="small-note" style="margin-top:20px;">
+            Made with love, just for Badruu.
+        </p>
+    </div>
+</section><!-- BIRTHDAY CAKE SCREEN -->
+<section class="screen" id="cakeScreen">
+    <div class="card">
+        <p class="gold">Make a beautiful wish</p>
+
+        <h2 class="glow">Your Birthday Cake</h2>
+
+        <p>
+            A new year, a new chapter,
+            and countless beautiful dreams.
+        </p>
+
+        <div class="cake">
+            <div class="cake-layer cake-bottom"></div>
+            <div class="cake-layer cake-middle"></div>
+            <div class="cake-layer cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame" id="candleFlame"></div>
+        </div>
+
+        <p id="candleMessage">
+            Close your eyes and make a wish!
+        </p>
+
+        <button class="primary-btn" id="blowButton"
+            onclick="blowCandle()">
+            Blow Out the Candle
+        </button>
+
+        <button class="primary-btn" id="cakeNext"
+            style="display:none;"
+            onclick="goTo('balloonScreen')">
+            Continue →
+        </button>
+    </div>
+</section>
+
+
+<!-- FIVE BALLOONS SCREEN -->
+<section class="screen" id="balloonScreen">
+    <div class="card">
+        <p class="gold">Five balloons, five wishes</p>
+
+        <h2 class="glow">Pop Your Surprises!</h2>
+
+        <p>
+            Tap each balloon to discover a little birthday message.
+        </p>
+
+        <div class="balloon-area">
+
+            <div class="balloon-item">
+                <div class="balloon" id="balloon1"
+                    onclick="popBalloon(1)"></div>
+                <div class="balloon-string"></div>
+                <div class="balloon-message" id="message1">
+                    May your smile always shine bright!
+                </div>
+            </div>
+
+            <div class="balloon-item">
+                <div class="balloon" id="balloon2"
+                    onclick="popBalloon(2)"></div>
+                <div class="balloon-string"></div>
+                <div class="balloon-message" id="message2">
+                    May all your dreams come closer!
+                </div>
+            </div>
+
+            <div class="balloon-item">
+                <div class="balloon" id="balloon3"
+                    onclick="popBalloon(3)"></div>
+                <div class="balloon-string"></div>
+                <div class="balloon-message" id="message3">
+                    Keep learning, growing and shining!
+                </div>
+            </div>
+
+            <div class="balloon-item">
+                <div class="balloon" id="balloon4"
+                    onclick="popBalloon(4)"></div>
+                <div class="balloon-string"></div>
+                <div class="balloon-message" id="message4">
+                    May happiness follow you everywhere!
+                </div>
+            </div>
+
+            <div class="balloon-item">
+                <div class="balloon" id="balloon5"
+                    onclick="popBalloon(5)"></div>
+                <div class="balloon-string"></div>
+                <div class="balloon-message" id="message5">
+                    Your future is waiting to be amazing!
+                </div>
+            </div>
+
+        </div>
+
+        <p id="balloonCount" class="gold">
+            0 / 5 balloons popped
+        </p>
+
+        <button class="primary-btn" id="balloonNext"
+            style="display:none;"
+            onclick="goTo('celebrationScreen')">
+            Let's Celebrate! →
+        </button>
+    </div>
+</section><!-- JAVASCRIPT -->
+<script>
+
+/* AUDIO SYSTEM */
+
+let audioContext;
+let musicTimer = null;
+let musicStarted = false;
+
+function getAudio() {
+    if (!audioContext) {
+        audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+        )();
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    return audioContext;
+}
+
+function playTone(frequency, duration = 0.15, type = "sine", volume = 0.08) {
+    const ctx = getAudio();
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(volume, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        ctx.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + duration);
+}
+
+function buttonSound() {
+    playTone(660, 0.08, "sine", 0.045);
+}
+
+function popSound(number) {
+    const ctx = getAudio();
+
+    const frequencies = [
+        [420, 180],
+        [520, 230],
+        [620, 260],
+        [740, 310],
+        [880, 360]
+    ];
+
+    const pair = frequencies[number - 1];
+
+    playTone(pair[0], 0.09, "triangle", 0.09);
+
+    setTimeout(() => {
+        playTone(pair[1], 0.12, "sine", 0.07);
+    }, 65);
+}
+
+function candleSound() {
+    playTone(900, 0.08, "sine", 0.07);
+
+    setTimeout(() => {
+        playTone(550, 0.18, "sine", 0.06);
+    }, 100);
+}
+
+function celebrationSound() {
+    const notes = [523, 659, 784, 1046, 784, 1046];
+
+    notes.forEach((note, index) => {
+        setTimeout(() => {
+            playTone(note, 0.3, "triangle", 0.08);
+        }, index * 170);
+    });
+}
+
+
+/* BACKGROUND HAPPY BIRTHDAY MUSIC */
+
+function startBirthdayMusic() {
+    if (musicStarted) return;
+
+    musicStarted = true;
+
+    const melody = [
+        [392, 0.35], [392, 0.35], [440, 0.7],
+        [392, 0.7], [523, 0.7], [494, 1.1],
+
+        [392, 0.35], [392, 0.35], [440, 0.7],
+        [392, 0.7], [587, 0.7], [523, 1.1],
+
+        [392, 0.35], [392, 0.35], [784, 0.7],
+        [659, 0.7], [523, 0.7], [494, 0.7],
+        [440, 1.1],
+
+        [698, 0.35], [698, 0.35], [659, 0.7],
+        [523, 0.7], [587, 0.7], [523, 1.2]
+    ];
+
+    let index = 0;
+
+    function playNextNote() {
+        if (!musicStarted) return;
+
+        const note = melody[index];
+
+        playTone(note[0], note[1] * 0.85, "triangle", 0.09);
+
+        index++;
+
+        if (index >= melody.length) {
+            index = 0;
+        }
+
+        musicTimer = setTimeout(
+            playNextNote,
+            note[1] * 1000
+        );
+    }
+
+    playNextNote();
+}
+
+
+/* SCREEN NAVIGATION */
+
+function goTo(screenId) {
+    buttonSound();
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    const nextScreen = document.getElementById(screenId);
+
+    if (nextScreen) {
+        nextScreen.classList.add("active");
+        window.scrollTo(0, 0);
+    }
+
+    if (screenId === "celebrationScreen") {
+        celebrationSound();
+        launchConfetti();
+    }
+}
+
+
+/* PIN CHECK */
+
+function checkPin() {
+    const enteredPin = document.getElementById("pinInput").value;
+    const error = document.getElementById("pinError");
+
+    if (enteredPin === "1232") {
+        getAudio();
+
+        error.textContent = "";
+
+        startBirthdayMusic();
+
+        goTo("welcomeScreen");
+
+    } else {
+        playTone(180, 0.2, "square", 0.05);
+
+        error.textContent = "Incorrect PIN. Please try again.";
+
+        document.getElementById("pinInput").value = "";
+    }
+}
+
+
+/* ENTER KEY FOR PIN */
+
+document.getElementById("pinInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            checkPin();
+        }
+    }
+);
+
+
+/* CANDLE BLOW */
+
+let candleBlown = false;
+
+function blowCandle() {
+    if (candleBlown) return;
+
+    candleBlown = true;
+
+    buttonSound();
+    candleSound();
+
+    document.getElementById("candleFlame")
+        .classList.add("off");
+
+    document.getElementById("candleMessage")
+        .textContent = "Your wish has been sent to the universe! ✨";
+
+    document.getElementById("blowButton")
+        .style.display = "none";
+
+    document.getElementById("cakeNext")
+        .style.display = "inline-block";
+}
+
+
+/* BALLOON POP */
+
+let poppedBalloons = 0;
+
+const poppedList = [false, false, false, false, false];
+
+function popBalloon(number) {
+    if (poppedList[number - 1]) return;
+
+    poppedList[number - 1] = true;
+
+    const balloon = document.getElementById("balloon" + number);
+    const message = document.getElementById("message" + number);
+
+    popSound(number);
+
+    balloon.classList.add("popped");
+
+    message.classList.add("show");
+
+    poppedBalloons++;
+
+    document.getElementById("balloonCount")
+        .textContent = poppedBalloons + " / 5 balloons popped";
+
+    if (poppedBalloons === 5) {
+        setTimeout(() => {
+            document.getElementById("balloonNext")
+                .style.display = "inline-block";
+
+            document.getElementById("balloonCount")
+                .textContent = "All five wishes are yours! 💗";
+
+            celebrationSound();
+        }, 700);
+    }
+}
+
+
+/* PHOTO GALLERY */
+
+function loadPhoto(event, number) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const image = document.getElementById("photo" + number);
+        const icon = document.getElementById("photoIcon" + number);
+
+        image.src = e.target.result;
+        image.style.display = "block";
+        icon.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+
+    buttonSound();
+}
+
+
+/* CONFETTI CELEBRATION */
+
+function launchConfetti() {
+    const colors = [
+        "#ff8eae",
+        "#f7d58b",
+        "#a78bfa",
+        "#70d6c3",
+        "#7eb8ff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 7000);
+    }
+}
+
+
+/* RESTART WEBSITE */
+
+function restartSite() {
+    buttonSound();
+
+    poppedBalloons = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        poppedList[i - 1] = false;
+
+        document.getElementById("balloon" + i)
+            .classList.remove("popped");
+
+        document.getElementById("message" + i)
+            .classList.remove("show");
+    }
+
+    document.getElementById("balloonCount")
+        .textContent = "0 / 5 balloons popped";
+
+    document.getElementById("balloonNext")
+        .style.display = "none";
+
+    candleBlown = false;
+
+    document.getElementById("candleFlame")
+        .classList.remove("off");
+
+    document.getElementById("candleMessage")
+        .textContent = "Close your eyes and make a wish!";
+
+    document.getElementById("blowButton")
+        .style.display = "inline-block";
+
+    document.getElementById("cakeNext")
+        .style.display = "none";
+
+    goTo("welcomeScreen");
+}
+
+</script>
+
+</body>
+</html>
